@@ -21,6 +21,7 @@ export type Project = {
   tech: string[];
   github: string;
   live: string;
+  appStore?: string;
   image: string;
   video?: string;
   gallery: string[];
@@ -41,7 +42,7 @@ export const projects: Project[] = [
     summary:
       "INFRASTRUCTURE COMPLÈTE DU FOOTBALL MODERNE : APP MOBILE MULTI-RÔLES (COACH, CLUB, JOUEUR, PARENT, SPONSOR), SITE 3D, BACKEND SERVERLESS, WORKERS FFF & ASSISTANT IA.",
     description:
-      "Écosystème complet développé chez SAS PRODAY : application mobile iOS/Android (calendrier séances & matchs, pilotage club, finances, licences, mercato, suivi santé HealthKit/Health Connect, mode hors-ligne SQLite), site vitrine Next.js + Three.js, Cloud Functions Firebase, assistant IA OpenAI, paiements Stripe & IAP et workers temps réel.",
+      "Écosystème complet développé chez SAS PRODAY : application mobile iOS/Android déployée sur l'App Store (calendrier séances & matchs, pilotage club, finances, licences, mercato, suivi santé HealthKit/Health Connect, mode hors-ligne SQLite), site vitrine Next.js + Three.js, Cloud Functions Firebase, assistant IA OpenAI, paiements Stripe & IAP et workers temps réel.",
     tech: [
       "React Native",
       "Expo",
@@ -58,12 +59,15 @@ export const projects: Project[] = [
     ],
     github: "https://github.com/alfredgibeau-ahoussinou/PRODAY-docs",
     live: "https://proday75.fr",
+    appStore: "https://apps.apple.com/fr/app/proday/id6801583755",
     image: "/projects/proday-lockup-transparent.png",
     video: "/previews/proday-site-capture.mp4",
     gallery: [
       "/previews/proday-1.jpg",
       "/previews/proday-app-1.jpg",
       "/previews/proday-app-2.jpg",
+      "/previews/proday-app-3.jpg",
+      "/previews/proday-app-4.jpg",
       "/previews/proday-2.jpg",
     ],
     theme: { bg: "#111317", fg: "#E8E2D5" },

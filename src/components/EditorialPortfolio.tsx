@@ -965,17 +965,29 @@ export function EditorialPortfolio({
                         </div>
                       </MaskedLine>
                       <MaskedLine direction="down" delay={0.17}>
-                        <div className="grid grid-cols-[22px_92px_180px] items-center">
+                        <div className="grid grid-cols-[22px_92px_auto] items-center">
                           <span className="text-[7px] opacity-60">D</span>
                           <span className="opacity-65">SITE</span>
-                          <a
-                            href={activeProject.live}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex w-fit items-center gap-1 underline underline-offset-4 transition-opacity hover:opacity-70"
-                          >
-                            <span>↗ VOIR LE SITE</span>
-                          </a>
+                          <div className="flex items-center gap-4 whitespace-nowrap">
+                            <a
+                              href={activeProject.live}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex w-fit items-center gap-1 underline underline-offset-4 transition-opacity hover:opacity-70"
+                            >
+                              <span>↗ VOIR LE SITE</span>
+                            </a>
+                            {activeProject.appStore && (
+                              <a
+                                href={activeProject.appStore}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex w-fit items-center gap-1 underline underline-offset-4 transition-opacity hover:opacity-70"
+                              >
+                                <span>↗ APP STORE</span>
+                              </a>
+                            )}
+                          </div>
                         </div>
                       </MaskedLine>
                     </div>
@@ -1051,20 +1063,35 @@ export function EditorialPortfolio({
                   </motion.div>
 
                   {/* Compact Live Site CTA for < XL viewports */}
-                  <motion.a
+                  <motion.div
                     key="mobile-live-cta"
-                    href={activeProject.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.3 }}
-                    className="fixed bottom-[32px] left-[24px] z-30 border-b pb-1 text-[11px] font-bold tracking-[0.08em] uppercase transition-opacity hover:opacity-70 sm:left-1/2 sm:-translate-x-1/2 xl:hidden"
-                    style={{ borderColor: theme.fg }}
+                    className="fixed bottom-[32px] left-[24px] z-30 flex items-center gap-4 text-[11px] font-bold tracking-[0.08em] uppercase sm:left-1/2 sm:-translate-x-1/2 xl:hidden"
                   >
-                    ↗ VOIR LE SITE
-                  </motion.a>
+                    <a
+                      href={activeProject.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="border-b pb-1 transition-opacity hover:opacity-70"
+                      style={{ borderColor: theme.fg }}
+                    >
+                      ↗ VOIR LE SITE
+                    </a>
+                    {activeProject.appStore && (
+                      <a
+                        href={activeProject.appStore}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="border-b pb-1 transition-opacity hover:opacity-70"
+                        style={{ borderColor: theme.fg }}
+                      >
+                        ↗ APP STORE
+                      </a>
+                    )}
+                  </motion.div>
                 </>
               )}
             </AnimatePresence>

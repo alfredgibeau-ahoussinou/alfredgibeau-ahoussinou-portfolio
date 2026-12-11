@@ -139,6 +139,17 @@ export function ProjectDetailContent({
                   Pas de déploiement public
                 </span>
               )}
+              {project.appStore && (
+                <a
+                  href={project.appStore}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-minimal"
+                >
+                  Voir sur l&apos;App Store
+                  <ArrowUpRight size={14} strokeWidth={1.5} />
+                </a>
+              )}
             </motion.div>
           </div>
         </div>
